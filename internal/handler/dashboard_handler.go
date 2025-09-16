@@ -32,13 +32,11 @@ func (h *DashboardHandler) GetUnitDashboard(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	// Get month parameter, default to current month
 	month := r.URL.Query().Get("month")
 	if month == "" {
 		month = time.Now().Format("2006-01")
 	}
 
-	// Create context with timeout
 	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 	defer cancel()
 
@@ -53,7 +51,6 @@ func (h *DashboardHandler) GetUnitDashboard(w http.ResponseWriter, r *http.Reque
 }
 
 func (h *DashboardHandler) GetRoomUtilization(w http.ResponseWriter, r *http.Request) {
-	// Implementasi akan ditambah later
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode([]interface{}{})
 }

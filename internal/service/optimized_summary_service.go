@@ -23,6 +23,5 @@ func NewOptimizedSummaryService(bookingRepo repository.BookingRepository) Optimi
 }
 
 func (s *optimizedSummaryService) GetBookingSummary(ctx context.Context) (*models.BookingSummary, error) {
-	// Teruskan context ke cached repository
 	return s.cachedRepo.GetBookingSummary(ctx)
 }

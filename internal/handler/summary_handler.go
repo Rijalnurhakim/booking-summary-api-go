@@ -32,13 +32,11 @@ func (h *SummaryHandler) GetSummary(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Buat context dengan timeout 10 detik
 	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
 	defer cancel()
 
 	summary, err := h.summaryService.GetBookingSummary(ctx)
 	if err != nil {
-		// Handle different types of errors
 		if ctx.Err() == context.DeadlineExceeded {
 			http.Error(w, "Request timeout", http.StatusGatewayTimeout)
 			return

@@ -31,18 +31,15 @@ func NewCachedBookingRepository(bookingRepo BookingRepository, cacheDuration tim
 func (r *CachedBookingRepository) GetBookingSummary(ctx context.Context) (*models.BookingSummary, error) {
 	r.cacheMutex.RLock()
 	
-	// Return cached data if still valid
 	if r.cache != nil && time.Since(r.lastUpdated) < r.cacheDuration {
 		defer r.cacheMutex.RUnlock()
 		return r.cache, nil
 	}
 	r.cacheMutex.RUnlock()
 
-	// Regenerate cache dengan context
 	r.cacheMutex.Lock()
 	defer r.cacheMutex.Unlock()
 
-	// Double-check pattern to avoid race condition
 	if r.cache != nil && time.Since(r.lastUpdated) < r.cacheDuration {
 		return r.cache, nil
 	}
@@ -59,13 +56,11 @@ func (r *CachedBookingRepository) GetBookingSummary(ctx context.Context) (*model
 }
 
 func (r *CachedBookingRepository) generateSummary(ctx context.Context) (*models.BookingSummary, error) {
-	// Gunakan goroutines untuk parallel fetching dengan context
 	var bookings []models.Booking
 	var consumptions []models.Consumption
 	var err1, err2 error
 	var wg sync.WaitGroup
 
-	// Sub-context dengan timeout lebih pendek
 	subCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 
@@ -81,7 +76,6 @@ func (r *CachedBookingRepository) generateSummary(ctx context.Context) (*models.
 		consumptions, err2 = r.bookingRepo.GetAllConsumptions(subCtx)
 	}()
 	
-	// Tunggu dengan channel untuk context cancellation
 	done := make(chan struct{})
 	go func() {
 		wg.Wait()
@@ -90,7 +84,6 @@ func (r *CachedBookingRepository) generateSummary(ctx context.Context) (*models.
 
 	select {
 	case <-done:
-		// Both goroutines completed
 	case <-subCtx.Done():
 		return nil, fmt.Errorf("timeout while fetching data: %v", subCtx.Err())
 	}
@@ -105,9 +98,6 @@ func (r *CachedBookingRepository) generateSummary(ctx context.Context) (*models.
 	return calculateSummary(bookings, consumptions), nil
 }
 
-// Helper function (harus diimplementasikan)
 func calculateSummary(bookings []models.Booking, consumptions []models.Consumption) *models.BookingSummary {
-	// Implementasi logic perhitungan summary
-	// ... (sama seperti sebelumnya)
 	return &models.BookingSummary{}
 }

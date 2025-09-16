@@ -4,24 +4,21 @@ import (
 	"time"
 )
 
-// ✅ SESUAIKAN DENGAN STRUCTURE API BOOKING LIST
 type Booking struct {
 	ID           string         `json:"id"`
 	BookingDate  time.Time      `json:"bookingDate"`
 	OfficeName   string         `json:"officeName"`
 	StartTime    time.Time      `json:"startTime"`
 	EndTime      time.Time      `json:"endTime"`
-	ListConsumption []ConsumptionItem `json:"listConsumption"` // Array of consumption items
-	Participants int            `json:"participants"` // Bukan ParticipantCount
-	RoomName     string         `json:"roomName"`     // Bukan RoomID
+	ListConsumption []ConsumptionItem `json:"listConsumption"`
+	Participants int            `json:"participants"`
+	RoomName     string         `json:"roomName"`
 }
 
-// ✅ STRUCT UNTUK ITEM CONSUMPTION DALAM BOOKING
 type ConsumptionItem struct {
 	Name string `json:"name"`
 }
 
-// ✅ SESUAIKAN DENGAN STRUCTURE API MASTER JENIS KONSUMSI
 type Consumption struct {
 	ID        string    `json:"id"`
 	Name      string    `json:"name"`
@@ -29,7 +26,6 @@ type Consumption struct {
 	CreatedAt time.Time `json:"createdAt"`
 }
 
-// ✅ BOOKING SUMMARY TETAP SAMA
 type BookingSummary struct {
 	TotalBookings         int64              `json:"total_bookings"`
 	MostBookedRoom        string             `json:"most_booked_room"`

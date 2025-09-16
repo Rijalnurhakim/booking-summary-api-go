@@ -19,13 +19,11 @@ func TestBookingSummary(t *testing.T) {
 	service := service.NewSummaryService(repo)
 	handler := handler.NewSummaryHandler(service)
 
-	// Create test request
 	req := httptest.NewRequest("GET", "/api/summary", nil)
 	w := httptest.NewRecorder()
 
 	handler.GetSummary(w, req)
 
-	// Check response
 	if w.Code != http.StatusOK {
 		t.Errorf("Expected status 200, got %d", w.Code)
 	}
